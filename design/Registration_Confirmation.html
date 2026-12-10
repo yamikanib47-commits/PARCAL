@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Confirmation — PARLA International</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d0195928e025d78===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#123C32',
+        'heritage-gold': '#C7A45A',
+        'warm-ivory': '#F4F0E6',
+        'midnight-slate': '#25313B',
+        'white': '#FFFFFF',
+        'primary': '#123C32',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0B372D',
+        'primary-container': '#EBF3EE',
+        'on-primary-container': '#0B372D',
+        'secondary': '#765A17',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD4',
+        'on-secondary-container': '#402D00',
+        'surface': '#F4F0E6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEFCF7',
+        'surface-container': '#E6E2D8',
+        'surface-container-high': '#DCE4E0',
+        'on-surface': '#25313B',
+        'on-surface-variant': '#484740',
+        'outline': '#6F6E66',
+        'outline-variant': '#CAC6BD',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690004',
+        'success': '#123C32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF3EE',
+        'on-success-container': '#0B372D',
+        'warning': '#765A17',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD4',
+        'on-warning-container': '#402D00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen flex flex-col items-center justify-center p-lg sm:p-2xl">
+    <div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-xl sm:p-3xl flex flex-col gap-2xl">
+
+      <!-- Header with Brand & Completed 3-Stage Stepper -->
+      <header class="flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-12 h-12 rounded-full bg-surface-container-lowest border border-outline-variant p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzAqCDtx_kt-N-e8dUVkul31cXyvg2Y6Z7p3X9oQc8f4pY_sBkxpcj2cMM_xFj0BpOVjTOyrDCYpzzjsGCt_88sR6JqgIzKEnc_BG7TiI03rpHAoTM6RT9ju7NbgrgKUYzr36ykFNsgfSEhEIvm5Vx1fmzkfFaN_Ygxl1tXtY2fL2_3qTHO4KQmSU-0lCKnsltdpn12kbqoCfspG2oeFNN61h7HwQ5DXsj-tTA_y0vK-nndlPkC926WFo" alt="PARLA International crest" class="w-full h-full object-contain" data-stitch-original-src="5ca5aa55f3d6ee14===../../uploads/image-79a3df.png">
+            </div>
+            <div>
+              <p class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">PARLA International</p>
+              <p class="font-label text-label-sm text-secondary mt-xs" data-design-text-token="label-sm">Participant Registration</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+            Submitted
+          </span>
+        </div>
+
+        <!-- Completed Progress Indicator -->
+        <nav aria-label="Registration progress" data-component-id="stepper-progress" data-component-type="stepper" data-component-variant="standard" class="py-md border-y border-outline-variant">
+          <ol class="grid grid-cols-3 items-start gap-md relative">
+            <div class="absolute top-4 left-[16.66%] right-[16.66%] h-1 bg-primary z-0" aria-hidden="true"></div>
+            <li class="flex flex-col items-center text-center gap-sm relative z-10">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              </div>
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Personal Information</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-sm relative z-10">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              </div>
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Ministry Information</span>
+            </li>
+            <li class="flex flex-col items-center text-center gap-sm relative z-10">
+              <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              </div>
+              <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Review &amp; Submit</span>
+            </li>
+          </ol>
+        </nav>
+      </header>
+
+      <!-- Confirmation Message -->
+      <section class="flex flex-col gap-lg">
+        <div class="w-14 h-14 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Registration Details Received
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Thank you, Bishop Samuel Mensah. Your registration has been received for Secretariat review.
+          </p>
+        </div>
+
+        <!-- Unique Reference Box -->
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Unique Registration Reference</p>
+            <p class="font-mono text-headline-sm text-primary tabular-nums mt-xs" data-design-text-token="headline-sm">PARLA-2026-0419</p>
+          </div>
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm w-fit" data-design-text-token="label-sm">
+            Pending Secretariat Review
+          </span>
+        </div>
+
+        <!-- Important Notice (No automatic admission implied) -->
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-lg flex items-start gap-md">
+          <span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Submission does not guarantee event admission. The Secretariat will follow up via email or WhatsApp.
+          </p>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <footer class="flex flex-wrap items-center gap-md pt-lg border-t border-outline-variant">
+        <a href="#whatsapp-contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change min-h-[44px]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact PARLA on WhatsApp</span>
+        </a>
+        <a href="#parla-website" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change min-h-[44px]">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Return to PARLA Website</span>
+        </a>
+      </footer>
+    </div>
+  </main>
+
+
+</body></html>

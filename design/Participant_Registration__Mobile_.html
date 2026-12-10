@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Registration (Mobile) — PARLA International</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d0195928e025d78===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#123C32',
+        'heritage-gold': '#C7A45A',
+        'warm-ivory': '#F4F0E6',
+        'midnight-slate': '#25313B',
+        'white': '#FFFFFF',
+        'primary': '#123C32',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0B372D',
+        'primary-container': '#EBF3EE',
+        'on-primary-container': '#0B372D',
+        'secondary': '#765A17',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD4',
+        'on-secondary-container': '#402D00',
+        'surface': '#F4F0E6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEFCF7',
+        'surface-container': '#E6E2D8',
+        'surface-container-high': '#DCE4E0',
+        'on-surface': '#25313B',
+        'on-surface-variant': '#484740',
+        'outline': '#6F6E66',
+        'outline-variant': '#CAC6BD',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690004',
+        'success': '#123C32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF3EE',
+        'on-success-container': '#0B372D',
+        'warning': '#765A17',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD4',
+        'on-warning-container': '#402D00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen flex flex-col justify-between p-lg gap-lg max-w-md mx-auto">
+
+    <!-- Compact Mobile Brand Header -->
+    <header class="flex items-center justify-between gap-md pt-xs">
+      <div class="flex items-center gap-sm">
+        <div class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzAqCDtx_kt-N-e8dUVkul31cXyvg2Y6Z7p3X9oQc8f4pY_sBkxpcj2cMM_xFj0BpOVjTOyrDCYpzzjsGCt_88sR6JqgIzKEnc_BG7TiI03rpHAoTM6RT9ju7NbgrgKUYzr36ykFNsgfSEhEIvm5Vx1fmzkfFaN_Ygxl1tXtY2fL2_3qTHO4KQmSU-0lCKnsltdpn12kbqoCfspG2oeFNN61h7HwQ5DXsj-tTA_y0vK-nndlPkC926WFo" alt="PARLA International crest" class="w-full h-full object-contain" data-stitch-original-src="5ca5aa55f3d6ee14===../../uploads/image-79a3df.png">
+        </div>
+        <div>
+          <p class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">PARLA International</p>
+          <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Participant Registration</p>
+        </div>
+      </div>
+      <a href="#support" aria-label="Contact PARLA Support" class="inline-flex items-center gap-xs font-label text-label-md text-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+        <span data-design-text-token="label-md">Help</span>
+      </a>
+    </header>
+
+    <!-- Elevated Mobile Form Card -->
+    <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-xl flex flex-col gap-xl shadow-sm">
+
+      <!-- Compact Mobile 3-Stage Progress Indicator (Active on Step 2) -->
+      <div data-component-id="stepper-mobile" data-component-type="stepper" data-component-variant="small" class="flex flex-col gap-sm pb-lg border-b border-outline-variant">
+        <div class="flex items-center justify-between gap-sm">
+          <span id="mobStepLabel" class="font-label text-label-md text-primary" data-design-text-token="label-md">Step 2 of 3 · Ministry Information</span>
+          <span id="mobStepRem" class="font-label text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">1 step left</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+          <div id="mobProgressFill" class="h-full bg-primary rounded-full" style="width: 66.66%;"></div>
+        </div>
+        <!-- Compact Stage Pills -->
+        <div class="grid grid-cols-3 gap-xs pt-xs">
+          <div class="flex items-center gap-xs">
+            <span id="mobDot1" class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+            </span>
+            <span class="font-label text-label-sm text-primary truncate" data-design-text-token="label-sm">Personal</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span id="mobDot2" class="w-5 h-5 rounded-full bg-primary text-on-primary ring-2 ring-heritage-gold/40 flex items-center justify-center shrink-0">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+            <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">Ministry</span>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span id="mobDot3" class="w-5 h-5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center shrink-0">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+            <span class="font-label text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Review</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heading & Intro -->
+      <div class="flex flex-col gap-xs">
+        <h1 id="mobHeading" class="font-headline text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Ministry Information
+        </h1>
+        <p id="mobIntro" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Your ministry or organisation details.
+        </p>
+      </div>
+
+      <!-- Mobile Form -->
+      <form id="mobileRegForm" novalidate class="flex flex-col gap-lg">
+        <!-- Step 1 Fields (Hidden initially on mobile preview to showcase Step 2 & Back nav) -->
+        <div id="mobStep1" class="hidden flex flex-col gap-lg">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">First name</span>
+            <input id="mFirstName" type="text" value="Grace" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Last name</span>
+            <input id="mLastName" type="text" value="Okafor" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email address</span>
+            <input id="mEmail" type="email" value="grace.okafor@covenantrenewal.org" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">WhatsApp number</span>
+            <input id="mWhatsapp" type="tel" value="+234 803 442 9180" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Country of residence</span>
+            <select id="mCountry" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="Nigeria" selected>Nigeria</option>
+              <option value="Ghana">Ghana</option>
+              <option value="Kenya">Kenya</option>
+              <option value="South Africa">South Africa</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Step 2 Fields (Visible) -->
+        <div id="mobStep2" class="flex flex-col gap-lg">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ministry / Organisation name <span class="text-error" aria-hidden="true">*</span></span>
+            <input id="mMinistry" type="text" value="Covenant Renewal Network" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Position or leadership role <span class="text-error" aria-hidden="true">*</span></span>
+            <input id="mRole" type="text" value="Regional Coordinator" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Additional relevant information <span class="text-on-surface-variant font-normal">(optional)</span></span>
+            <textarea id="mAdditional" rows="3" placeholder="Any accessibility or language notes..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+          </label>
+        </div>
+
+        <!-- Step 3 Review (Hidden initially) -->
+        <div id="mobStep3" class="hidden flex flex-col gap-lg">
+          <div class="bg-surface-container-low rounded-md border border-outline-variant p-lg flex flex-col gap-sm">
+            <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Summary</p>
+            <p id="mRevName" class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Grace Okafor · Nigeria</p>
+            <p id="mRevMin" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Covenant Renewal Network — Regional Coordinator</p>
+          </div>
+          <label class="flex items-start gap-md cursor-pointer">
+            <input type="checkbox" checked class="mt-1 rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">I acknowledge the PARLA Privacy Notice &amp; Terms.</span>
+          </label>
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant">
+          <button id="mobBackBtn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs px-lg py-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low min-h-[44px]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+          </button>
+          <button id="mobNextBtn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover min-h-[44px]">
+            <span id="mobNextLabel" class="font-label text-label-lg" data-design-text-token="label-lg">Continue</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Mobile Privacy Footer -->
+    <footer class="flex flex-col items-center text-center gap-xs pb-md">
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+        United in Faith. Rooted in Africa. Committed to Transformation.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var step = 2;
+      var s1 = document.getElementById('mobStep1');
+      var s2 = document.getElementById('mobStep2');
+      var s3 = document.getElementById('mobStep3');
+      var back = document.getElementById('mobBackBtn');
+      var next = document.getElementById('mobNextBtn');
+      var nextLbl = document.getElementById('mobNextLabel');
+      var heading = document.getElementById('mobHeading');
+      var intro = document.getElementById('mobIntro');
+      var lbl = document.getElementById('mobStepLabel');
+      var rem = document.getElementById('mobStepRem');
+      var bar = document.getElementById('mobProgressFill');
+
+      function render() {
+        s1.classList.toggle('hidden', step !== 1);
+        s2.classList.toggle('hidden', step !== 2);
+        s3.classList.toggle('hidden', step !== 3);
+        back.disabled = step === 1;
+        back.classList.toggle('opacity-50', step === 1);
+
+        if (step === 1) {
+          heading.textContent = 'Personal Information';
+          intro.textContent = 'Enter your name, contact details, and country of residence.';
+          lbl.textContent = 'Step 1 of 3 · Personal Information';
+          rem.textContent = '2 steps left';
+          bar.style.width = '33.33%';
+          nextLbl.textContent = 'Continue';
+        } else if (step === 2) {
+          heading.textContent = 'Ministry Information';
+          intro.textContent = 'Tell us about the ministry or religious organisation you represent.';
+          lbl.textContent = 'Step 2 of 3 · Ministry Information';
+          rem.textContent = '1 step left';
+          bar.style.width = '66.66%';
+          nextLbl.textContent = 'Continue';
+        } else {
+          heading.textContent = 'Review & Submit';
+          intro.textContent = 'Confirm your details before submitting to the Secretariat.';
+          lbl.textContent = 'Step 3 of 3 · Review & Submit';
+          rem.textContent = 'Final step';
+          bar.style.width = '100%';
+          nextLbl.textContent = 'Submit';
+        }
+      }
+
+      back.addEventListener('click', function () {
+        if (step > 1) { step--; render(); }
+      });
+      next.addEventListener('click', function () {
+        if (step < 3) { step++; render(); }
+      });
+    })();
+  </script>
+
+
+</body></html>

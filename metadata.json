@@ -1,0 +1,8 @@
+{
+  "name": "PARLA International — Assembly Registration & Secretariat Portal",
+  "description": "Pan-African Religious Leaders Assembly delegate registration portal and Secretariat administration dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,673 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Registration — PARLA International</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4d0195928e025d78===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#123C32',
+        'heritage-gold': '#C7A45A',
+        'warm-ivory': '#F4F0E6',
+        'midnight-slate': '#25313B',
+        'white': '#FFFFFF',
+        'primary': '#123C32',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0B372D',
+        'primary-container': '#EBF3EE',
+        'on-primary-container': '#0B372D',
+        'secondary': '#765A17',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD4',
+        'on-secondary-container': '#402D00',
+        'surface': '#F4F0E6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FEFCF7',
+        'surface-container': '#E6E2D8',
+        'surface-container-high': '#DCE4E0',
+        'on-surface': '#25313B',
+        'on-surface-variant': '#484740',
+        'outline': '#6F6E66',
+        'outline-variant': '#CAC6BD',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690004',
+        'success': '#123C32',
+        'on-success': '#FFFFFF',
+        'success-container': '#EBF3EE',
+        'on-success-container': '#0B372D',
+        'warning': '#765A17',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEFD4',
+        'on-warning-container': '#402D00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen flex flex-col items-center justify-center p-lg sm:p-2xl">
+    <!-- Main Split Registration Container -->
+    <div class="w-full max-w-5xl bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Institutional Panel (Inspired by reference split layout) -->
+      <aside class="lg:col-span-5 bg-surface-container-low p-xl lg:p-2xl flex flex-col justify-between gap-xl border-b lg:border-b-0 lg:border-r border-outline-variant">
+        <div class="flex flex-col gap-lg">
+          <!-- PARLA Brand Mark -->
+          <div class="flex items-center gap-md">
+            <div class="w-12 h-12 rounded-full bg-surface-container-lowest border border-outline-variant p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzAqCDtx_kt-N-e8dUVkul31cXyvg2Y6Z7p3X9oQc8f4pY_sBkxpcj2cMM_xFj0BpOVjTOyrDCYpzzjsGCt_88sR6JqgIzKEnc_BG7TiI03rpHAoTM6RT9ju7NbgrgKUYzr36ykFNsgfSEhEIvm5Vx1fmzkfFaN_Ygxl1tXtY2fL2_3qTHO4KQmSU-0lCKnsltdpn12kbqoCfspG2oeFNN61h7HwQ5DXsj-tTA_y0vK-nndlPkC926WFo" alt="PARLA International crest" class="w-full h-full object-contain" data-stitch-original-src="5ca5aa55f3d6ee14===../../uploads/image-79a3df.png">
+            </div>
+            <div>
+              <p class="font-headline text-headline-sm text-on-surface leading-none" data-design-text-token="headline-sm">PARLA International</p>
+              <p class="font-label text-label-sm text-secondary mt-xs" data-design-text-token="label-sm">Pan-African Religious Leaders Assembly</p>
+            </div>
+          </div>
+
+          <!-- Editorial Botanical Visual -->
+          <div class="relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg-zyf6FKTsNVPQS4CSDC8tqn7UrzztoLuxKPe6N4GrmP2nlWoLjx4pZBKk__aFRONNQmY9FkLM8vUYgkMYX-1XOGZ9RgJLgvtHPNhcYL3Hjr1pXdVcIA0-CSlUDk7mXrlbwm8HtH0WIGCgM89dwGWpj2hhbp5kW6dAZFgXw8pmtZ8dWQq3js1IyjjApDZQWMsmmmFOG43V_CoeIR5Q69qvfIJD8o2wvNKF3onavofCvXWOA5ScoXyARkNAv2xhYg" alt="Olive and acacia branch in warm natural light symbolizing unity and peace" class="w-full h-56 lg:h-72 object-cover" data-stitch-original-src="552ca056246f1558===../../images/parla_botanical_emblem.jpg">
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <p class="font-headline text-headline-md text-primary text-balance" data-design-text-token="headline-md">
+              United in Faith. Rooted in Africa. Committed to Transformation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Support & Privacy Reassurance -->
+        <div class="pt-lg border-t border-outline-variant flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">verified_user</span>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Confidential Secretariat handling.
+            </p>
+          </div>
+          <a href="#support" class="inline-flex items-center gap-sm font-label text-label-md text-primary hover:underline w-fit">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-md">Contact PARLA Support</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Form Workspace -->
+      <section class="lg:col-span-7 p-xl sm:p-2xl lg:p-3xl flex flex-col justify-between gap-2xl">
+        <div class="flex flex-col gap-xl">
+          <!-- Form Header -->
+          <header class="flex flex-col gap-sm">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-secondary" data-design-text-token="label-sm">Participant Registration</span>
+              <button type="button" id="fillSampleBtn" class="font-label text-label-md text-primary hover:underline shrink-0">
+                <span data-design-text-token="label-md">Fill sample details</span>
+              </button>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Assembly Delegate Registration
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Complete three quick steps to register.
+            </p>
+          </header>
+
+          <!-- Three-Stage Progress Indicator (Desktop & Tablet) -->
+          <nav aria-label="Registration progress" data-component-id="stepper-progress" data-component-type="stepper" data-component-variant="standard" class="hidden sm:block py-md border-y border-outline-variant">
+            <ol class="grid grid-cols-3 items-start gap-md relative">
+              <!-- Connector Line Background -->
+              <div class="absolute top-4 left-[16.66%] right-[16.66%] h-1 bg-outline-variant z-0" aria-hidden="true">
+                <div id="desktopProgressFill" class="h-full bg-primary transition-colors duration-state-change" style="width: 0%;"></div>
+              </div>
+
+              <!-- Step 1 Indicator -->
+              <li class="flex flex-col items-center text-center gap-sm relative z-10">
+                <div id="step1Circle" class="w-8 h-8 rounded-full bg-primary text-on-primary ring-4 ring-heritage-gold/25 flex items-center justify-center">
+                  <span id="step1Icon" class="font-label text-label-md" data-design-text-token="label-md">1</span>
+                </div>
+                <span id="step1Label" class="font-label text-label-md text-primary" data-design-text-token="label-md">Personal Information</span>
+              </li>
+
+              <!-- Step 2 Indicator -->
+              <li class="flex flex-col items-center text-center gap-sm relative z-10">
+                <div id="step2Circle" class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center">
+                  <span id="step2Icon" class="font-label text-label-md" data-design-text-token="label-md">2</span>
+                </div>
+                <span id="step2Label" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Ministry Information</span>
+              </li>
+
+              <!-- Step 3 Indicator -->
+              <li class="flex flex-col items-center text-center gap-sm relative z-10">
+                <div id="step3Circle" class="w-8 h-8 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant flex items-center justify-center">
+                  <span id="step3Icon" class="font-label text-label-md" data-design-text-token="label-md">3</span>
+                </div>
+                <span id="step3Label" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Review &amp; Submit</span>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- Compact Mobile Progress Indicator -->
+          <div data-component-id="stepper-mobile" data-component-type="stepper" data-component-variant="small" class="sm:hidden flex flex-col gap-sm py-md border-y border-outline-variant">
+            <div class="flex items-center justify-between gap-sm">
+              <span id="mobileStepTitle" class="font-label text-label-md text-primary truncate" data-design-text-token="label-md">Step 1 of 3 · Personal Info</span>
+              <span id="mobileStepRemaining" class="font-label text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">2 left</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+              <div id="mobileProgressBar" class="h-full bg-primary rounded-full" style="width: 33.33%;"></div>
+            </div>
+          </div>
+
+          <!-- Form Error Banner (Hidden unless validation fails) -->
+          <div id="formErrorBanner" role="alert" class="hidden rounded-md bg-error-container border border-error/30 p-lg flex items-start gap-md">
+            <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div>
+              <p class="font-title text-title-sm text-on-error-container" data-design-text-token="title-sm">Please complete the required fields</p>
+              <p class="font-body text-body-sm text-on-error-container mt-xs" data-design-text-token="body-sm">Review the highlighted fields below before continuing.</p>
+            </div>
+          </div>
+
+          <!-- Multi-Step Form -->
+          <form id="parlaRegistrationForm" novalidate class="flex flex-col gap-xl">
+
+            <!-- STEP 1: Personal Information -->
+            <div id="panelStep1" class="flex flex-col gap-lg">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                <!-- First Name -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">First name <span class="text-error" aria-hidden="true">*</span></span>
+                  <input id="firstName" name="firstName" type="text" required autocomplete="given-name" placeholder="e.g. Samuel" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                  <span id="firstNameError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter your first name</span>
+                </label>
+
+                <!-- Last Name -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Last name <span class="text-error" aria-hidden="true">*</span></span>
+                  <input id="lastName" name="lastName" type="text" required autocomplete="family-name" placeholder="e.g. Mensah" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                  <span id="lastNameError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter your last name</span>
+                </label>
+              </div>
+
+              <!-- Email Address -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email address <span class="text-error" aria-hidden="true">*</span></span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-lg pointer-events-none">mail</span>
+                  <input id="email" name="email" type="email" required inputmode="email" autocomplete="email" placeholder="name@ministry.org" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-3xl pr-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                </div>
+                <span id="emailError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter a valid email address</span>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                <!-- WhatsApp Number -->
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">WhatsApp number <span class="text-error" aria-hidden="true">*</span></span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-lg pointer-events-none">chat</span>
+                    <input id="whatsapp" name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+233 24 000 0000" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-3xl pr-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Include country code (e.g. +233)</span>
+                  <span id="whatsappError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter your WhatsApp number with country code</span>
+                </label>
+
+                <!-- Country of Residence -->
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Country of residence <span class="text-error" aria-hidden="true">*</span></span>
+                  <select id="country" name="country" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                    <option value>Select your country</option>
+                    <option value="Ghana">Ghana</option>
+                    <option value="Nigeria">Nigeria</option>
+                    <option value="Kenya">Kenya</option>
+                    <option value="South Africa">South Africa</option>
+                    <option value="Uganda">Uganda</option>
+                    <option value="Tanzania">Tanzania</option>
+                    <option value="Rwanda">Rwanda</option>
+                    <option value="Ethiopia">Ethiopia</option>
+                    <option value="Zambia">Zambia</option>
+                    <option value="Zimbabwe">Zimbabwe</option>
+                    <option value="Cameroon">Cameroon</option>
+                    <option value="Côte d&#39;Ivoire">Côte d&#39;Ivoire</option>
+                    <option value="Senegal">Senegal</option>
+                    <option value="United Kingdom (Diaspora)">United Kingdom (Diaspora)</option>
+                    <option value="United States (Diaspora)">United States (Diaspora)</option>
+                    <option value="Canada (Diaspora)">Canada (Diaspora)</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span id="countryError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please select your country of residence</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- STEP 2: Ministry Information -->
+            <div id="panelStep2" class="hidden flex flex-col gap-lg">
+              <!-- Ministry / Organisation Name -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ministry / Organisation name <span class="text-error" aria-hidden="true">*</span></span>
+                <input id="ministry" name="ministry" type="text" required placeholder="e.g. Grace Covenant Assembly" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                <span id="ministryError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter your ministry or organisation name</span>
+              </label>
+
+              <!-- Position or Leadership Role -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Position or leadership role <span class="text-error" aria-hidden="true">*</span></span>
+                <input id="role" name="role" type="text" required placeholder="e.g. Senior Pastor, Bishop, General Secretary" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change">
+                <span id="roleError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter your position or leadership role</span>
+              </label>
+
+              <!-- Additional Relevant Information (Optional) -->
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Additional relevant information <span class="text-on-surface-variant font-normal">(optional)</span></span>
+                <textarea id="additionalInfo" name="additionalInfo" rows="3" placeholder="Accessibility needs or language preferences" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-lg py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change"></textarea>
+              </label>
+            </div>
+
+            <!-- STEP 3: Review & Submit -->
+            <div id="panelStep3" class="hidden flex flex-col gap-lg">
+              <!-- Personal Info Summary Card -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low rounded-md border border-outline-variant p-xl flex flex-col gap-md">
+                <header class="flex items-center justify-between gap-md border-b border-outline-variant pb-md">
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Personal Information</h2>
+                  <button type="button" id="editStep1Btn" class="inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-md">Edit</span>
+                  </button>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Full Name</p>
+                    <p id="reviewFullName" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">—</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email Address</p>
+                    <p id="reviewEmail" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">—</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">WhatsApp Number</p>
+                    <p id="reviewWhatsapp" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">—</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Country of Residence</p>
+                    <p id="reviewCountry" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">—</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Ministry Info Summary Card -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low rounded-md border border-outline-variant p-xl flex flex-col gap-md">
+                <header class="flex items-center justify-between gap-md border-b border-outline-variant pb-md">
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Ministry Information</h2>
+                  <button type="button" id="editStep2Btn" class="inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-md">Edit</span>
+                  </button>
+                </header>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ministry / Organisation</p>
+                    <p id="reviewMinistry" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">—</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Leadership Role</p>
+                    <p id="reviewRole" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">—</p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Additional Information</p>
+                    <p id="reviewAdditional" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">None provided</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Acknowledgements -->
+              <div class="flex flex-col gap-md pt-sm">
+                <label class="flex items-start gap-md cursor-pointer">
+                  <input id="privacyAck" type="checkbox" required class="mt-1 rounded border-outline-variant text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    I acknowledge the <a href="#privacy" class="text-primary underline">PARLA Privacy Notice</a>.
+                  </span>
+                </label>
+                <label class="flex items-start gap-md cursor-pointer">
+                  <input id="termsAck" type="checkbox" required class="mt-1 rounded border-outline-variant text-primary focus:ring-primary">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                    I agree to the <a href="#terms" class="text-primary underline">PARLA Assembly Terms &amp; Conditions</a>.
+                  </span>
+                </label>
+                <span id="ackError" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please acknowledge both to submit.</span>
+              </div>
+            </div>
+
+            <!-- STEP 4: Confirmation State -->
+            <div id="panelSuccess" class="hidden flex flex-col gap-xl py-md">
+              <div class="flex flex-col items-start gap-md">
+                <div class="w-12 h-12 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Registration Details Received</h2>
+                <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                  Your registration has been received for Secretariat review.
+                </p>
+              </div>
+
+              <div class="rounded-md bg-surface-container-low border border-outline-variant p-xl flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Unique Registration Reference</p>
+                  <p id="successRefCode" class="font-mono text-title-lg text-primary tabular-nums mt-xs" data-design-text-token="title-lg">PARLA-2026-0419</p>
+                </div>
+                <span class="inline-flex items-center px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm w-fit" data-design-text-token="label-sm">
+                  Pending Secretariat Review
+                </span>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Submission does not guarantee event admission. The Secretariat will follow up via email or WhatsApp.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-md pt-sm">
+                <a href="#whatsapp-support" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change min-h-[44px]">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact PARLA on WhatsApp</span>
+                </a>
+                <a href="#parla-website" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change min-h-[44px]">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Return to PARLA Website</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Navigation Footer Buttons -->
+            <div id="formNavFooter" class="flex items-center justify-between gap-md pt-lg border-t border-outline-variant">
+              <button id="backBtn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change min-h-[44px]">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Back</span>
+              </button>
+
+              <div class="ml-auto flex items-center gap-md">
+                <button id="continueBtn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change min-h-[44px]">
+                  <span id="continueBtnLabel" class="font-label text-label-lg" data-design-text-token="label-lg">Continue to Ministry Details</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var currentStep = 1;
+      var formErrorBanner = document.getElementById('formErrorBanner');
+
+      var panels = {
+        1: document.getElementById('panelStep1'),
+        2: document.getElementById('panelStep2'),
+        3: document.getElementById('panelStep3'),
+        4: document.getElementById('panelSuccess')
+      };
+
+      var backBtn = document.getElementById('backBtn');
+      var continueBtn = document.getElementById('continueBtn');
+      var continueBtnLabel = document.getElementById('continueBtnLabel');
+      var formNavFooter = document.getElementById('formNavFooter');
+
+      function setFieldError(inputId, errorId, show) {
+        var input = document.getElementById(inputId);
+        var err = document.getElementById(errorId);
+        if (!input || !err) return;
+        if (show) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.add('border-error', 'bg-error-container/30');
+          input.classList.remove('border-outline-variant');
+          err.classList.remove('hidden');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-error', 'bg-error-container/30');
+          input.classList.add('border-outline-variant');
+          err.classList.add('hidden');
+        }
+      }
+
+      function validateStep1() {
+        var valid = true;
+        var fn = document.getElementById('firstName').value.trim();
+        var ln = document.getElementById('lastName').value.trim();
+        var em = document.getElementById('email').value.trim();
+        var wa = document.getElementById('whatsapp').value.trim();
+        var co = document.getElementById('country').value;
+
+        setFieldError('firstName', 'firstNameError', !fn);
+        if (!fn) valid = false;
+
+        setFieldError('lastName', 'lastNameError', !ln);
+        if (!ln) valid = false;
+
+        var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+        setFieldError('email', 'emailError', !emailOk);
+        if (!emailOk) valid = false;
+
+        setFieldError('whatsapp', 'whatsappError', wa.length < 7);
+        if (wa.length < 7) valid = false;
+
+        setFieldError('country', 'countryError', !co);
+        if (!co) valid = false;
+
+        return valid;
+      }
+
+      function validateStep2() {
+        var valid = true;
+        var min = document.getElementById('ministry').value.trim();
+        var rol = document.getElementById('role').value.trim();
+
+        setFieldError('ministry', 'ministryError', !min);
+        if (!min) valid = false;
+
+        setFieldError('role', 'roleError', !rol);
+        if (!rol) valid = false;
+
+        return valid;
+      }
+
+      function validateStep3() {
+        var p = document.getElementById('privacyAck').checked;
+        var t = document.getElementById('termsAck').checked;
+        var ackError = document.getElementById('ackError');
+        if (!p || !t) {
+          ackError.classList.remove('hidden');
+          return false;
+        }
+        ackError.classList.add('hidden');
+        return true;
+      }
+
+      function populateReview() {
+        var fn = document.getElementById('firstName').value.trim();
+        var ln = document.getElementById('lastName').value.trim();
+        document.getElementById('reviewFullName').textContent = fn + ' ' + ln;
+        document.getElementById('reviewEmail').textContent = document.getElementById('email').value.trim();
+        document.getElementById('reviewWhatsapp').textContent = document.getElementById('whatsapp').value.trim();
+        document.getElementById('reviewCountry').textContent = document.getElementById('country').value;
+        document.getElementById('reviewMinistry').textContent = document.getElementById('ministry').value.trim();
+        document.getElementById('reviewRole').textContent = document.getElementById('role').value.trim();
+        var add = document.getElementById('additionalInfo').value.trim();
+        document.getElementById('reviewAdditional').textContent = add || 'None provided';
+      }
+
+      function updateStepperUI(step) {
+        var progressFill = document.getElementById('desktopProgressFill');
+        var mobileTitle = document.getElementById('mobileStepTitle');
+        var mobileRem = document.getElementById('mobileStepRemaining');
+        var mobileBar = document.getElementById('mobileProgressBar');
+
+        var titles = {
+          1: 'Step 1 of 3 · Personal Information',
+          2: 'Step 2 of 3 · Ministry Information',
+          3: 'Step 3 of 3 · Review & Submit',
+          4: 'Registration Complete'
+        };
+        var rems = {
+          1: '2 steps left',
+          2: '1 step left',
+          3: 'Final step',
+          4: 'Submitted'
+        };
+
+        mobileTitle.textContent = titles[step];
+        mobileRem.textContent = rems[step];
+        mobileBar.style.width = step === 1 ? '33.33%' : step === 2 ? '66.66%' : '100%';
+        progressFill.style.width = step === 1 ? '0%' : step === 2 ? '50%' : '100%';
+
+        for (var i = 1; i <= 3; i++) {
+          var circle = document.getElementById('step' + i + 'Circle');
+          var icon = document.getElementById('step' + i + 'Icon');
+          var label = document.getElementById('step' + i + 'Label');
+          circle.className = 'w-8 h-8 rounded-full flex items-center justify-center';
+
+          if (step > i || step === 4) {
+            circle.classList.add('bg-primary', 'text-on-primary');
+            icon.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>';
+            label.className = 'font-label text-label-md text-primary';
+          } else if (step === i) {
+            circle.classList.add('bg-primary', 'text-on-primary', 'ring-4', 'ring-heritage-gold/25');
+            icon.textContent = String(i);
+            label.className = 'font-label text-label-md text-on-surface font-semibold';
+          } else {
+            circle.classList.add('bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant');
+            icon.textContent = String(i);
+            label.className = 'font-label text-label-md text-on-surface-variant';
+          }
+        }
+      }
+
+      function goToStep(step) {
+        currentStep = step;
+        formErrorBanner.classList.add('hidden');
+        Object.keys(panels).forEach(function (k) {
+          panels[k].classList.toggle('hidden', Number(k) !== step);
+        });
+
+        if (step === 3) populateReview();
+
+        if (step === 4) {
+          formNavFooter.classList.add('hidden');
+          document.getElementById('fillSampleBtn').classList.add('hidden');
+        } else {
+          formNavFooter.classList.remove('hidden');
+          backBtn.classList.toggle('hidden', step === 1);
+          continueBtnLabel.textContent =
+            step === 1 ? 'Continue to Ministry Details' :
+            step === 2 ? 'Review Registration' :
+            'Submit Registration';
+        }
+        updateStepperUI(step);
+      }
+
+      continueBtn.addEventListener('click', function () {
+        if (currentStep === 1) {
+          if (!validateStep1()) {
+            formErrorBanner.classList.remove('hidden');
+            return;
+          }
+          goToStep(2);
+        } else if (currentStep === 2) {
+          if (!validateStep2()) {
+            formErrorBanner.classList.remove('hidden');
+            return;
+          }
+          goToStep(3);
+        } else if (currentStep === 3) {
+          if (!validateStep3()) {
+            formErrorBanner.classList.remove('hidden');
+            return;
+          }
+          goToStep(4);
+        }
+      });
+
+      backBtn.addEventListener('click', function () {
+        if (currentStep > 1 && currentStep < 4) goToStep(currentStep - 1);
+      });
+
+      document.getElementById('editStep1Btn').addEventListener('click', function () { goToStep(1); });
+      document.getElementById('editStep2Btn').addEventListener('click', function () { goToStep(2); });
+
+      document.getElementById('fillSampleBtn').addEventListener('click', function () {
+        document.getElementById('firstName').value = 'Samuel';
+        document.getElementById('lastName').value = 'Mensah';
+        document.getElementById('email').value = 'bishop.mensah@gracecovenant.org';
+        document.getElementById('whatsapp').value = '+233 24 812 4901';
+        document.getElementById('country').value = 'Ghana';
+        document.getElementById('ministry').value = 'Grace Covenant Assembly';
+        document.getElementById('role').value = 'Presiding Bishop';
+        document.getElementById('additionalInfo').value = 'Available for the morning ecumenical leadership roundtable.';
+        ['firstName', 'lastName', 'email', 'whatsapp', 'country', 'ministry', 'role'].forEach(function (id) {
+          setFieldError(id, id + 'Error', false);
+        });
+        formErrorBanner.classList.add('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
