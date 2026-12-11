@@ -207,6 +207,9 @@ export function SecretariatDashboard({
       'Country',
       'Email',
       'WhatsApp',
+      'Accommodation',
+      'Accommodation Limit (USD)',
+      'Transport',
       'Submitted Date',
       'Status',
       'Notes',
@@ -221,6 +224,13 @@ export function SecretariatDashboard({
         p.country,
         p.email,
         p.whatsapp,
+        p.needsAccommodation === undefined
+          ? 'Not specified'
+          : p.needsAccommodation
+            ? 'Yes'
+            : 'No',
+        p.needsAccommodation ? p.accommodationTier || 'Not specified' : '',
+        p.needsTransport === undefined ? 'Not specified' : p.needsTransport ? 'Yes' : 'No',
         p.date,
         p.status,
         p.notes,
@@ -346,6 +356,30 @@ export function SecretariatDashboard({
               <p className="font-body text-body-md text-on-surface tabular-nums mt-1">
                 {p.whatsapp}
               </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-outline-variant">
+              <div>
+                <p className="font-label text-label-sm text-on-surface-variant">Accommodation</p>
+                <p className="font-body text-body-md text-on-surface mt-1">
+                  {p.needsAccommodation === undefined
+                    ? 'Not specified'
+                    : p.needsAccommodation
+                      ? p.accommodationTier
+                        ? `Yes · ${p.accommodationTier}`
+                        : 'Yes'
+                      : 'Not required'}
+                </p>
+              </div>
+              <div>
+                <p className="font-label text-label-sm text-on-surface-variant">Transport</p>
+                <p className="font-body text-body-md text-on-surface mt-1">
+                  {p.needsTransport === undefined
+                    ? 'Not specified'
+                    : p.needsTransport
+                      ? 'Required'
+                      : 'Not required'}
+                </p>
+              </div>
             </div>
             <div>
               <p className="font-label text-label-sm text-on-surface-variant">

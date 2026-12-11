@@ -64,6 +64,7 @@ export default function App() {
   const handleSubmitRegistration = (draft: RegistrationDraft) => {
     const newRef = generateNextReference(participants, settings.referencePrefix);
     const fullName = `${draft.firstName.trim()} ${draft.lastName.trim()}`;
+    const needsAcc = draft.needsAccommodation === 'yes';
     const newRecord: ParticipantRecord = {
       ref: newRef,
       firstName: draft.firstName.trim(),
@@ -74,6 +75,10 @@ export default function App() {
       country: draft.country,
       email: draft.email.trim(),
       whatsapp: draft.whatsapp.trim(),
+      needsAccommodation: needsAcc,
+      accommodationTier:
+        needsAcc && draft.accommodationTier ? draft.accommodationTier : undefined,
+      needsTransport: draft.needsTransport === 'yes',
       notes: draft.additionalInfo.trim() || 'None provided',
       date: formatCurrentAssemblyDate(),
       submittedAtIso: new Date().toISOString(),

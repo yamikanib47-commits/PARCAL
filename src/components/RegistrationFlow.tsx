@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { COUNTRY_OPTIONS } from '../data/parlaStore';
-import { PortalSettings, RegistrationDraft } from '../types/parla';
+import { AccommodationTier, PortalSettings, RegistrationDraft } from '../types/parla';
 import { BotanicalEmblem, BrandCrest } from './BrandAssets';
 import { ModalTopic } from './InfoModal';
 
@@ -20,6 +20,9 @@ type FieldKey =
   | 'country'
   | 'ministry'
   | 'role'
+  | 'needsAccommodation'
+  | 'accommodationTier'
+  | 'needsTransport'
   | 'ack';
 
 const EMPTY_DRAFT: RegistrationDraft = {
@@ -30,6 +33,9 @@ const EMPTY_DRAFT: RegistrationDraft = {
   country: '',
   ministry: '',
   role: '',
+  needsAccommodation: '',
+  accommodationTier: '',
+  needsTransport: '',
   additionalInfo: '',
   privacyAck: false,
   termsAck: false,
@@ -75,6 +81,15 @@ export function RegistrationFlow({
     const nextErrors: Partial<Record<FieldKey, boolean>> = {};
     if (!draft.ministry.trim()) nextErrors.ministry = true;
     if (!draft.role.trim()) nextErrors.role = true;
+    if (draft.needsAccommodation !== 'yes' && draft.needsAccommodation !== 'no') {
+      nextErrors.needsAccommodation = true;
+    }
+    if (draft.needsAccommodation === 'yes' && !draft.accommodationTier) {
+      nextErrors.accommodationTier = true;
+    }
+    if (draft.needsTransport !== 'yes' && draft.needsTransport !== 'no') {
+      nextErrors.needsTransport = true;
+    }
 
     setErrors((prev) => ({ ...prev, ...nextErrors }));
     return Object.keys(nextErrors).length === 0;
@@ -132,6 +147,9 @@ export function RegistrationFlow({
       country: 'Ghana',
       ministry: 'Grace Covenant Assembly',
       role: 'Presiding Bishop',
+      needsAccommodation: 'yes',
+      accommodationTier: 'Hotel ($100–$200 USD)',
+      needsTransport: 'yes',
       additionalInfo: 'Available for the morning ecumenical leadership roundtable.',
       privacyAck: false,
       termsAck: false,
@@ -812,6 +830,222 @@ export function RegistrationFlow({
                           )}
                         </label>
 
+                        {/* Accommodation Required */}
+                        <fieldset className="flex flex-col gap-2">
+                          <legend className="font-label text-label-lg text-on-surface">
+                            Do you need accommodation?{' '}
+                            <span className="text-error" aria-hidden="true">
+                              *
+                            </span>
+                          </legend>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {(
+                              [
+                                {
+                                  value: 'yes' as const,
+                                  label: 'Yes, I need accommodation',
+                                  icon: 'hotel',
+                                },
+                                {
+                                  value: 'no' as const,
+                                  label: 'No, own arrangement',
+                                  icon: 'check_circle',
+                                },
+                              ] as const
+                            ).map((option) => {
+                              const selected = draft.needsAccommodation === option.value;
+                              return (
+                                <label
+                                  key={option.value}
+                                  className={`cursor-pointer rounded border px-4 py-3 min-h-[44px] flex items-center gap-3 transition-colors duration-state-change ${
+                                    selected
+                                      ? 'border-primary bg-primary-container/60 text-on-surface ring-2 ring-primary/20'
+                                      : errors.needsAccommodation
+                                        ? 'border-error bg-error-container/30 text-on-surface'
+                                        : 'border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low'
+                                  }`}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="needsAccommodation"
+                                    value={option.value}
+                                    checked={selected}
+                                    onChange={() => {
+                                      setDraft((d) => ({
+                                        ...d,
+                                        needsAccommodation: option.value,
+                                        accommodationTier:
+                                          option.value === 'no' ? '' : d.accommodationTier,
+                                      }));
+                                      clearFieldError('needsAccommodation');
+                                      if (option.value === 'no') {
+                                        clearFieldError('accommodationTier');
+                                      }
+                                    }}
+                                    className="sr-only"
+                                  />
+                                  <span
+                                    className={`material-symbols-outlined text-[20px] shrink-0 ${
+                                      selected ? 'text-primary' : 'text-on-surface-variant'
+                                    }`}
+                                    aria-hidden="true"
+                                  >
+                                    {option.icon}
+                                  </span>
+                                  <span className="font-label text-label-md">{option.label}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                          {errors.needsAccommodation && (
+                            <span className="font-body text-body-sm text-error">
+                              Please indicate whether you require accommodation
+                            </span>
+                          )}
+                        </fieldset>
+
+                        {/* Accommodation USD Budget Limit */}
+                        <AnimatePresence initial={false}>
+                          {draft.needsAccommodation === 'yes' && (
+                            <motion.fieldset
+                              key="accommodation-tier-fieldset"
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.2, ease: STEP_EASE }}
+                              className="overflow-hidden flex flex-col gap-2"
+                            >
+                              <legend className="font-label text-label-lg text-on-surface pt-1">
+                                Preferred accommodation limit (USD){' '}
+                                <span className="text-error" aria-hidden="true">
+                                  *
+                                </span>
+                              </legend>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                {(
+                                  [
+                                    {
+                                      value: 'Lodge ($60 USD)' as AccommodationTier,
+                                      title: 'Lodge · $60 USD',
+                                      sub: 'Up to $60 USD per night',
+                                    },
+                                    {
+                                      value: 'Hotel ($100–$200 USD)' as AccommodationTier,
+                                      title: 'Hotel · $100–$200 USD',
+                                      sub: '$100 to $200 USD per night',
+                                    },
+                                  ] as const
+                                ).map((tier) => {
+                                  const selected = draft.accommodationTier === tier.value;
+                                  return (
+                                    <label
+                                      key={tier.value}
+                                      className={`cursor-pointer rounded border px-4 py-3 min-h-[44px] flex items-start gap-3 transition-colors duration-state-change ${
+                                        selected
+                                          ? 'border-primary bg-primary-container/60 text-on-surface ring-2 ring-primary/20'
+                                          : errors.accommodationTier
+                                            ? 'border-error bg-error-container/30 text-on-surface'
+                                            : 'border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low'
+                                      }`}
+                                    >
+                                      <input
+                                        type="radio"
+                                        name="accommodationTier"
+                                        value={tier.value}
+                                        checked={selected}
+                                        onChange={() => {
+                                          setDraft((d) => ({ ...d, accommodationTier: tier.value }));
+                                          clearFieldError('accommodationTier');
+                                        }}
+                                        className="mt-1 text-primary focus:ring-primary"
+                                      />
+                                      <span className="flex flex-col">
+                                        <span className="font-label text-label-md text-on-surface">
+                                          {tier.title}
+                                        </span>
+                                        <span className="font-body text-body-sm text-on-surface-variant">
+                                          {tier.sub}
+                                        </span>
+                                      </span>
+                                    </label>
+                                  );
+                                })}
+                              </div>
+                              {errors.accommodationTier && (
+                                <span className="font-body text-body-sm text-error">
+                                  Please select a USD accommodation limit
+                                </span>
+                              )}
+                            </motion.fieldset>
+                          )}
+                        </AnimatePresence>
+
+                        {/* Transport Required */}
+                        <fieldset className="flex flex-col gap-2">
+                          <legend className="font-label text-label-lg text-on-surface">
+                            Do you need local transport?{' '}
+                            <span className="text-error" aria-hidden="true">
+                              *
+                            </span>
+                          </legend>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {(
+                              [
+                                {
+                                  value: 'yes' as const,
+                                  label: 'Yes, I need transport',
+                                  icon: 'directions_bus',
+                                },
+                                {
+                                  value: 'no' as const,
+                                  label: 'No, thank you',
+                                  icon: 'check_circle',
+                                },
+                              ] as const
+                            ).map((option) => {
+                              const selected = draft.needsTransport === option.value;
+                              return (
+                                <label
+                                  key={option.value}
+                                  className={`cursor-pointer rounded border px-4 py-3 min-h-[44px] flex items-center gap-3 transition-colors duration-state-change ${
+                                    selected
+                                      ? 'border-primary bg-primary-container/60 text-on-surface ring-2 ring-primary/20'
+                                      : errors.needsTransport
+                                        ? 'border-error bg-error-container/30 text-on-surface'
+                                        : 'border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low'
+                                  }`}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="needsTransport"
+                                    value={option.value}
+                                    checked={selected}
+                                    onChange={() => {
+                                      setDraft((d) => ({ ...d, needsTransport: option.value }));
+                                      clearFieldError('needsTransport');
+                                    }}
+                                    className="sr-only"
+                                  />
+                                  <span
+                                    className={`material-symbols-outlined text-[20px] shrink-0 ${
+                                      selected ? 'text-primary' : 'text-on-surface-variant'
+                                    }`}
+                                    aria-hidden="true"
+                                  >
+                                    {option.icon}
+                                  </span>
+                                  <span className="font-label text-label-md">{option.label}</span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                          {errors.needsTransport && (
+                            <span className="font-body text-body-sm text-error">
+                              Please indicate whether you require transport
+                            </span>
+                          )}
+                        </fieldset>
+
                         <label className="flex flex-col gap-1">
                           <span className="font-label text-label-lg text-on-surface">
                             Additional relevant information{' '}
@@ -929,6 +1163,24 @@ export function RegistrationFlow({
                               </p>
                               <p className="font-body text-body-md text-on-surface">
                                 {draft.role.trim()}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="font-label text-label-sm text-on-surface-variant">
+                                Accommodation
+                              </p>
+                              <p className="font-body text-body-md text-on-surface">
+                                {draft.needsAccommodation === 'yes'
+                                  ? `Required (${draft.accommodationTier})`
+                                  : 'Not required'}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="font-label text-label-sm text-on-surface-variant">
+                                Transport
+                              </p>
+                              <p className="font-body text-body-md text-on-surface">
+                                {draft.needsTransport === 'yes' ? 'Required' : 'Not required'}
                               </p>
                             </div>
                             <div className="sm:col-span-2">

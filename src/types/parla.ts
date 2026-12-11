@@ -4,6 +4,8 @@ export type AppView = 'register' | 'confirmation' | 'admin';
 
 export type AdminSection = 'overview' | 'registrations' | 'ministries' | 'communications' | 'settings';
 
+export type AccommodationTier = 'Lodge ($60 USD)' | 'Hotel ($100–$200 USD)';
+
 export interface ParticipantRecord {
   ref: string;
   firstName: string;
@@ -14,6 +16,9 @@ export interface ParticipantRecord {
   country: string;
   email: string;
   whatsapp: string;
+  needsAccommodation?: boolean;
+  accommodationTier?: AccommodationTier;
+  needsTransport?: boolean;
   notes: string;
   date: string;
   submittedAtIso: string;
@@ -49,6 +54,9 @@ export interface RegistrationDraft {
   country: string;
   ministry: string;
   role: string;
+  needsAccommodation: 'yes' | 'no' | '';
+  accommodationTier: AccommodationTier | '';
+  needsTransport: 'yes' | 'no' | '';
   additionalInfo: string;
   privacyAck: boolean;
   termsAck: boolean;
